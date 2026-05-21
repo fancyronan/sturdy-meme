@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王维传 · 699—761</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1410;
+    --ink-mid: #3d3229;
+    --ink-light: #6b5d52;
+    --ink-faint: #a89b90;
+    --paper: #f5f0e8;
+    --paper-warm: #ede6d6;
+    --paper-deep: #ddd3c0;
+    --red: #8b2c2c;
+    --red-light: #c0392b22;
+    --gold: #8b6914;
+    --gold-light: #c8960022;
+    --teal: #1a5c52;
+    --teal-light: #1a5c5222;
+    --blue: #1a3a5c;
+    --blue-light: #1a3a5c18;
+    --moss: #3a5c1a;
+    --moss-light: #3a5c1a18;
+    --stone: #4a4540;
+    --stone-light: #4a454018;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Serif SC', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* Subtle paper texture via pseudo-element */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(0,0,0,0.018) 28px, rgba(0,0,0,0.018) 29px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+    border-bottom: 1px solid var(--paper-deep);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--red);
+  }
+  .title-zh {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .title-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+  }
+  .title-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+  .title-line span { width: 30px; height: 1px; background: var(--ink-faint); display: inline-block; }
+
+  /* PHASE FILTER */
+  .phase-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--paper-deep);
+  }
+  .phase-btn {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.78rem;
+    padding: 5px 14px;
+    border: 1px solid var(--paper-deep);
+    background: transparent;
+    color: var(--ink-light);
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .phase-btn:hover { border-color: var(--ink-light); color: var(--ink-mid); }
+  .phase-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-bottom: 2.5rem;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.75rem;
+    color: var(--ink-light);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--paper-deep), var(--paper));
+  }
+
+  /* EVENT CARD */
+  .event {
+    position: relative;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.4s ease forwards;
+  }
+  .event:nth-child(1) { animation-delay: 0.05s; }
+  .event:nth-child(2) { animation-delay: 0.1s; }
+  .event:nth-child(3) { animation-delay: 0.15s; }
+  .event:nth-child(4) { animation-delay: 0.2s; }
+  .event:nth-child(5) { animation-delay: 0.25s; }
+  .event:nth-child(6) { animation-delay: 0.3s; }
+  .event:nth-child(7) { animation-delay: 0.35s; }
+  .event:nth-child(8) { animation-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .event-dot {
+    position: absolute;
+    left: -34px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid;
+  }
+
+  .dot-major   { background: #f0ebe0; border-color: #534AB7; }
+  .dot-loss    { background: #f7eaee; border-color: #8b2c2c; }
+  .dot-career  { background: #e8eef5; border-color: #1a3a5c; }
+  .dot-spiritual{ background: #e5f0ec; border-color: #1a5c52; }
+  .dot-crisis  { background: #f5ece8; border-color: #7a3020; }
+  .dot-close   { background: #eeeae5; border-color: #4a4540; }
+
+  .event-inner {
+    background: #fff;
+    border: 1px solid var(--paper-deep);
+    border-left: 3px solid;
+    padding: 1.2rem 1.4rem 1rem;
+    border-radius: 0 3px 3px 0;
+    transition: box-shadow 0.2s;
+  }
+  .event-inner:hover { box-shadow: 0 3px 16px rgba(0,0,0,0.07); }
+
+  .border-major    { border-left-color: #534AB7; }
+  .border-loss     { border-left-color: #8b2c2c; }
+  .border-career   { border-left-color: #1a3a5c; }
+  .border-spiritual{ border-left-color: #1a5c52; }
+  .border-crisis   { border-left-color: #7a3020; }
+  .border-close    { border-left-color: #4a4540; }
+
+  .event-year {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+  .event-tag {
+    display: inline-block;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.68rem;
+    padding: 1px 8px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .tag-major    { background: #EEEDFE; color: #3C3489; }
+  .tag-loss     { background: #fceef0; color: #7a2030; }
+  .tag-career   { background: #e8eef8; color: #1a3a5c; }
+  .tag-spiritual{ background: #e5f0ec; color: #0F6E56; }
+  .tag-crisis   { background: #f5ece8; color: #7a3020; }
+  .tag-close    { background: #eeeae5; color: #4a4540; }
+
+  .event-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 0.6rem;
+  }
+  .event-body {
+    font-size: 0.9rem;
+    color: var(--ink-mid);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* POEM BLOCK */
+  .poem-block {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--paper-warm);
+    border-left: 2px solid var(--paper-deep);
+    position: relative;
+  }
+  .poem-block::before {
+    content: '詩';
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+  .poem-lines {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    line-height: 2.2;
+    margin-bottom: 0.5rem;
+  }
+  .poem-lines br { display: block; content: ''; }
+  .poem-note {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    line-height: 1.6;
+    border-top: 1px solid var(--paper-deep);
+    padding-top: 0.5rem;
+    margin-top: 0.4rem;
+  }
+
+  /* COUNT */
+  .result-count {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding-top: 3rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--paper-deep);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 1.5rem 1rem 4rem; }
+    .title-zh { font-size: 2rem; }
+    .timeline { padding-left: 28px; }
+    .event-dot { left: -22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="title-zh">王　维　传</div>
+    <div class="title-sub">字摩诘 · 河东蒲州人 · 诗佛</div>
+    <div class="title-line"><span></span>699 — 761<span></span></div>
+  </header>
+
+  <nav class="phase-nav" id="phaseNav"></nav>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#EEEDFE;border:1.5px solid #534AB7"></div>人生大事</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fceef0;border:1.5px solid #8b2c2c"></div>情感丧失</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e8eef8;border:1.5px solid #1a3a5c"></div>仕途起伏</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e5f0ec;border:1.5px solid #1a5c52"></div>佛道修行</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f5ece8;border:1.5px solid #7a3020"></div>时代危机</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#eeeae5;border:1.5px solid #4a4540"></div>生命终章</div>
+  </div>
+
+  <div class="result-count" id="resultCount"></div>
+  <div class="timeline" id="timeline"></div>
+
+  <footer>
+    史料来源：《旧唐书·王维传》《新唐书》《唐才子传》《集异记》《安禄山事迹》
+  </footer>
+</div>
+
+<script>
+const phases = [
+  { id: 'all',      label: '全部' },
+  { id: 'youth',    label: '少年时代 699–720' },
+  { id: 'rise',     label: '初仕与磨砺 721–733' },
+  { id: 'glory',    label: '开元盛世 734–744' },
+  { id: 'retreat',  label: '半官半隐 744–754' },
+  { id: 'war',      label: '安史之乱 755–757' },
+  { id: 'dusk',     label: '暮年归寂 758–761' },
+];
+
+const events = [
+  {
+    yr: '约699年', phase: 'youth', dot: 'major', tag: 'major', tagLabel: '出生',
+    title: '生于河东蒲州，名字即命运',
+    body: '生于今山西运城，祖籍太原祁县，出身名门河东王氏。母亲崔氏为其取名"维"字"摩诘"——合称"维摩诘"，来自大乘佛典《维摩诘经》中的在家菩萨。这不是偶然，是母亲替他选定的精神座标。据《唐才子传》记载，王维"九岁知属辞，工草隶，闲音律"，在诗书画乐四方面均有神童气质。父亲王处廉官终汾州司马，家境尚可，但家中排行最长的王维，从小便承载着家族最重的期望。',
+    poem: null
+  },
+  {
+    yr: '约707年前后', phase: 'youth', dot: 'loss', tag: 'loss', tagLabel: '幼年丧父',
+    title: '父亲早逝，长子扛家，禅意初种',
+    body: '父亲王处廉去世，王维自此作为家中长子，承担精神支柱的角色。母亲崔氏虔诚奉佛，师从北宗禅大师普寂（大照禅师）三十余年，以禅诵为日常，生活极为简朴。王维在母亲的佛教氛围中成长——幼年所见的不是庙堂浮华，而是焚香、经文与静默。这是他日后一切精神走向的起点，也是他与同时代诗人李白、杜甫最根本的不同之处。',
+    poem: null
+  },
+  {
+    yr: '715年', phase: 'youth', dot: 'career', tag: 'career', tagLabel: '入京',
+    title: '十五岁入京，以才艺震动贵胄',
+    body: '离开蒲州，只身赴长安与洛阳。《旧唐书》载他"妙年洁白，风姿都美"，才艺全面，迅速成为王公贵族座上宾。尤其与岐王李范（唐玄宗之弟）交好——即杜甫诗中"岐王宅里寻常见"的岐王。此时长安是开元盛世前夜，贵族争相延揽才俊。约十七岁时，王维写下了一首日后家喻户晓的诗，把游子的乡愁写进了每个中国人的血液。',
+    poem: {
+      lines: ['独在异乡为异客，每逢佳节倍思亲。', '遥知兄弟登高处，遍插茱萸少一人。'],
+      note: '《九月九日忆山东兄弟》，约作于717年，时年约17岁。"山东"指华山以东，即蒲州故乡。此诗道出了少年游京时内心深处的孤独底色。'
+    }
+  },
+  {
+    yr: '721年', phase: 'rise', dot: 'major', tag: 'major', tagLabel: '进士登第',
+    title: '一场精心策划的科举出道',
+    body: '据《集异记》详载：王维应试前，岐王为他设计了一出"行卷"戏码——令其扮作乐伎，携琵琶赴玉真公主（唐玄宗同母妹）府第赴宴。一曲《郁轮袍》，声调哀切，满座动容。公主询问曲名，王维起身回答，随即呈上诗卷十篇。公主大惊："皆我素所诵习者，常谓古人佳作，乃子之为乎？"当即力荐于京兆主考，令其以解头（第一名）应试。王维一举登第，时年约二十一岁。唐代进士之难，远超后世想象，白居易二十七岁中举已是同科最年轻。王维二十一岁，是那个时代罕见的闪光。',
+    poem: null
+  },
+  {
+    yr: '721年秋', phase: 'rise', dot: 'career', tag: 'career', tagLabel: '初遭贬谪',
+    title: '因黄狮子舞获罪，仕途天真彻底终结',
+    body: '进士及第后授太乐丞，掌管皇家礼乐。同年秋，因伶人在非天子场合演出"黄狮子舞"（此舞规制只限天子御览）受牵连，贬为济州司仓参军。《唐语林》载："王维为大乐丞，被人嗾令舞黄狮，坐事出宫。"学者宇文所安推测，真正原因可能是他与诸王（尤其岐王）交往过密，黄狮子舞只是借口——政治倾轧，永远比表面理由更深。这是他第一次被政治机器碾压，仕途的天真自此终结。',
+    poem: null
+  },
+  {
+    yr: '722–726年', phase: 'rise', dot: 'spiritual', tag: 'spiritual', tagLabel: '济州沉淀',
+    title: '贬所四年：人生第一次真正的沉淀',
+    body: '在济州任司仓参军，职位低微，实际是被流放。好友祖咏、綦毋潜先后途经或来访，两人对饮追忆，王维写下充满离愁的送别诗。这段时间，他的心理底色开始从进取转向内省，诗风也悄然转变。青春的豪气与长安的繁华渐渐退潮，留下的是更深处的东西——对山水的敏感，对孤独的接纳，对无常的初步理解。',
+    poem: null
+  },
+  {
+    yr: '728–729年', phase: 'rise', dot: 'spiritual', tag: 'spiritual', tagLabel: '皈依佛门',
+    title: '正式受戒，走上有系谱的修行之路',
+    body: '任期满后归返长安。728年，王维正式皈依佛门；次年（开元十七年）拜华严宗僧人道光禅师为师，受声闻戒。这不是文人的风雅附庸，而是正式的宗教授戒。此时他约二十八岁。母亲的熏陶是种子，贬谪的经历是土壤，此番受戒是发芽——佛教从家传信仰变成了他主动选择的人生框架。',
+    poem: null
+  },
+  {
+    yr: '约730年', phase: 'rise', dot: 'loss', tag: 'loss', tagLabel: '丧妻',
+    title: '妻子崔氏去世，此后三十年独居一室',
+    body: '妻子崔氏与王维青梅竹马，两人育有一子（早夭）。约开元十九年前后，崔氏去世，王维时年约三十岁。此后，他终生未再续娶。《旧唐书》载："妻亡后不再娶，三十年孤居一室。"在一个三妻四妾视为常态、王维这样的才子大可风月无边的时代，这是一个异常的选择。没有人替他解释原因——他也没有留下解释。只是从此，他的诗里再也没有女性的声音，只有山、水、松、云。',
+    poem: {
+      lines: ['泉声咽危石，日色冷青松。'],
+      note: '《过香积寺》，约作于妻子去世后时期。"咽"与"冷"——声音与光线均失去了温度，是他内心世界转变最精准的镜像。'
+    }
+  },
+  {
+    yr: '734年', phase: 'glory', dot: 'career', tag: 'career', tagLabel: '重受重用',
+    title: '张九龄拔擢，人生短暂的第二春',
+    body: '开元二十二年，贤相张九龄出任中书令，欣赏王维的诗品与人品，擢升他为右拾遗。王维作《献始兴公》，称颂张九龄反对结党营私的政治主张。这是王维一生中最接近儒家"兼济天下"理想的时刻——一个有德行的宰相当道，自己得以施展。但此时他已历贬谪与丧妻，内心的政治热情是余烬，不是火焰。他感激张九龄，却不再真的相信庙堂。',
+    poem: null
+  },
+  {
+    yr: '736年', phase: 'glory', dot: 'career', tag: 'career', tagLabel: '出塞',
+    title: '奉命出塞，写下传世边塞绝唱',
+    body: '升任监察御史，奉命出使凉州，担任河西节度使判官。这次出使产生了《使至塞上》——王维一生中最"阳刚"的作品，也是中国边塞诗的巅峰之一。"大漠孤烟直，长河落日圆"，十个字，两幅画，王国维评"千古壮观"。值得注意的是：他去边塞，是奉命被派出去的，有学者认为这实为被排挤出朝廷的幌子。即便如此，他的眼睛仍然捕捉到了那片土地最本质的壮美。',
+    poem: {
+      lines: ['单车欲问边，属国过居延。', '征蓬出汉塞，归雁入胡天。', '大漠孤烟直，长河落日圆。', '萧关逢候骑，都护在燕然。'],
+      note: '《使至塞上》，开元二十五年出塞途中所作。"征蓬"与"归雁"——一个身不由己，一个自由归去，是他自身处境的精准比喻。'
+    }
+  },
+  {
+    yr: '737年', phase: 'glory', dot: 'career', tag: 'career', tagLabel: '政局转变',
+    title: '张九龄被贬，政治理想彻底破灭',
+    body: '开元二十五年，李林甫设计排挤张九龄，将其贬为荆州长史。王维作《寄荆州张丞相》，诗中充满黯然之情。此后，李林甫把持朝政，朝廷风气骤变。王维虽仍任职，但心已离开庙堂。这是他人生轨迹的第二个根本转折——第一次是丧妻，第二次是良相出走。一个人失去了他最信任的两样东西之后，他的世界就只剩下山水与佛法了。',
+    poem: null
+  },
+  {
+    yr: '740年', phase: 'glory', dot: 'spiritual', tag: 'spiritual', tagLabel: '禅法论辩',
+    title: '南阳遇神会：亲历禅宗史上的世纪辩论',
+    body: '出使桂州途经南阳，王维遇到南宗禅代表人物神会和尚，与北宗惠澄同座，谈论禅法数日。神会是六祖惠能的传法弟子，其时正致力推广南宗"顿悟"以对抗北宗"渐修"。王维亲历了这场禅宗史上最重要的理论争辩。数年后，他为神会撰写碑文，立场上更倾向于南宗顿悟一脉——这意味着他的修行观从"时时勤拂拭"转向了"本来无一物"。',
+    poem: null
+  },
+  {
+    yr: '744年', phase: 'retreat', dot: 'spiritual', tag: 'spiritual', tagLabel: '营建辋川',
+    title: '购得辋川别业，构建一生的精神乌托邦',
+    body: '购得初唐诗人宋之问旧宅，在蓝田县辋川谷地营建别业。别业距长安百里，有山有湖，有松林溪谷，散布二十处景点。王维与好友裴迪（小他十五岁的忘年之交）互相唱和，写成《辋川集》二十首绝句，每处景点一诗，两人各作一首。辋川是王维一生最重要的精神坐标——他不在时，心里有它；他在时，以它为道场。《山居秋暝》写于此地，是中国诗史上"无我之境"最完美的标本。',
+    poem: {
+      lines: ['空山新雨后，天气晚来秋。', '明月松间照，清泉石上流。', '竹喧归浣女，莲动下渔舟。', '随意春芳歇，王孙自可留。'],
+      note: '《山居秋暝》，辋川时期代表作。全诗无一"我"字，诗人已从观察者蒸发。"随意"二字，是《金刚经》"无住"最自然的诗学表达——不是"我愿意留"，是"本该如此"。'
+    }
+  },
+  {
+    yr: '约750年', phase: 'retreat', dot: 'loss', tag: 'loss', tagLabel: '丧母',
+    title: '母亲去世，最后一道人间的牵绊断落',
+    body: '天宝九年，母亲崔氏去世。王维在辋川丁忧守孝三年。母亲是他佛学修行的精神源头，也是他情感生活中最后一个深度依附的人——妻子早逝，儿子早夭，三十年孤居，唯母亲在。守孝期间，他更深入修禅，"焚香独坐，以禅诵为事"。服丧期满（752年）官拜吏部郎中，但此时的他已经彻底是一个内心出家的人——身体穿着官服，心却在佛堂。这是他留下的最著名的自画像。',
+    poem: {
+      lines: ['行到水穷处，坐看云起时。', '偶然值林叟，谈笑无还期。'],
+      note: '《终南别业》，母亲去世前后时期作品。"水穷处"即绝境，"云起时"即放下——不是主动放下，是境界到了，"下"这个动作自然发生。这四句是王维整个人生哲学的最精炼表达。'
+    }
+  },
+  {
+    yr: '755年11月', phase: 'war', dot: 'crisis', tag: 'crisis', tagLabel: '大乱爆发',
+    title: '安史之乱：盛唐骤然终结，五十五岁的王维在劫难逃',
+    body: '天宝十四载，安禄山在范阳起兵，史思明随同。叛军势如破竹，仅半年即攻破潼关。此时王维任给事中，与整个长安官僚体系一同措手不及。他五十五岁，距少年入京已整整四十年。四十年间，他亲眼目睹了开元盛世的顶峰，也将亲历它最惨烈的崩塌。大唐的黄金时代，在一场叛乱里成了历史。',
+    poem: null
+  },
+  {
+    yr: '756年6月', phase: 'war', dot: 'crisis', tag: 'crisis', tagLabel: '被俘囚禁',
+    title: '长安陷落，被强迫戴上伪职的帽子',
+    body: '六月，叛军攻入长安，唐玄宗仓皇出逃四川。王维未能及时出城，被俘。他事先服药取痢，假称患病，但因诗名太大，安禄山专门派人将他"迎接"至洛阳，拘禁菩提寺，强迫接受给事中伪职。《旧唐书》载他"服药阳喑"——吃药装哑。一个以空性与无执为生命底色的诗人，被迫陷入他最深恶的政治污泥。他无法抵抗，只能以身体之计拖延，以内心之清醒自保。这是他一生最深刻的道德困境。',
+    poem: null
+  },
+  {
+    yr: '756年秋', phase: 'war', dot: 'crisis', tag: 'crisis', tagLabel: '凝碧池诗',
+    title: '凝碧池一诗：历史留给他的最后骨气证明',
+    body: '安禄山在洛阳皇家园林凝碧池大宴伪官。席间梨园乐工雷海青愤而投乐器于地，西向痛哭，大骂叛军，被当场缚于戏马台肢解示众。王维被囚于附近菩提寺中，闻讯后悲痛难抑，秘密写下《凝碧池》，辗转传至行在（肃宗所在地）。这首诗后来成为他免罪的关键证据。历史从不给人纯粹的道德选项——他没有殉国，没有抵抗，只留下了这首诗，一块在污泥里勉强浮出的清白石头。',
+    poem: {
+      lines: ['万户伤心生野烟，百官何日再朝天。', '秋槐叶落深宫里，凝碧池头奏管弦。'],
+      note: '《凝碧池》，756年秋被囚洛阳时所作。"百官何日再朝天"——这句话救了他的命。当叛军在池头歌舞，长安已成废墟，王维在囚室里写下这行字，等于在最黑暗的地方点了一根蜡烛。'
+    }
+  },
+  {
+    yr: '757年', phase: 'war', dot: 'career', tag: 'career', tagLabel: '获赦复官',
+    title: '弟弟削职赎兄，降官而免于一死',
+    body: '唐军收复两京。陷贼官员按罪等定刑，王维本当重处。两个关键：其一，《凝碧池》诗被呈至肃宗御前，证明他心向唐室；其二，弟弟王缙（时任刑部侍郎、平叛有功）上书请求削去自己的官职以赎兄罪。王维获免，责授太子中允，降两级。这场政治风波留给他的，不只是降职的羞辱，而是更深的内心震荡——他用什么代价活下来，他心里比任何人都清楚。',
+    poem: null
+  },
+  {
+    yr: '758–760年', phase: 'dusk', dot: 'career', tag: 'career', tagLabel: '暮年官至右丞',
+    title: '官至尚书右丞，但退朝即换僧衣',
+    body: '乾元元年升任中书舍人，旋改给事中。上元元年（760年），官至尚书右丞（正四品），此后世称"王右丞"。代宗曾对王缙说："卿之伯氏，天宝中诗名冠代，朕尝于诸王座闻其乐章。"天子的赞誉，荣耀至极。而王维本人每日退朝，换上布衣，焚香打坐，"斋中无所有，惟茶铛、药臼、经案、绳床而已"。官袍与僧衣，他同时穿着——却只认后者。',
+    poem: {
+      lines: ['松风吹解带，山月照弹琴。', '君问穷通理，渔歌入浦深。'],
+      note: '《酬张少府》，晚年作品。"君问穷通理"——问我人生大道，答案是那渐渐远去、消失在水深处的渔歌。没有答案，就是答案。'
+    }
+  },
+  {
+    yr: '761年', phase: 'dusk', dot: 'close', tag: 'close', tagLabel: '辞世',
+    title: '索笔作书，舍笔而卒',
+    body: '上元二年，王维病重。临终前，忽然索笔，写下数纸书信，分别写给弟弟王缙及平生亲故，逐一道别。写完之后，放下笔，安然离世。《旧唐书》记载了这一刻，用了四个字："舍笔而卒"。像一首禅偈。他临终前已将辋川别业捐给佛寺，以自己一生最珍视的精神家园，完成了最后一次布施。享年约六十一岁。赠秘书监。',
+    poem: null
+  },
+];
+
+let active = 'all';
+
+function renderPhaseNav() {
+  const nav = document.getElementById('phaseNav');
+  nav.innerHTML = phases.map(p =>
+    `<button class="phase-btn${p.id === active ? ' active' : ''}" data-id="${p.id}">${p.label}</button>`
+  ).join('');
+  nav.querySelectorAll('.phase-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      active = btn.dataset.id;
+      renderPhaseNav();
+      renderTimeline();
+    });
+  });
+}
+
+function renderTimeline() {
+  const filtered = active === 'all' ? events : events.filter(e => e.phase === active);
+  document.getElementById('resultCount').textContent = `共 ${filtered.length} 则记录`;
+  document.getElementById('timeline').innerHTML = filtered.map(e => `
+    <div class="event">
+      <div class="event-dot dot-${e.dot}"></div>
+      <div class="event-inner border-${e.dot}">
+        <div class="event-year">${e.yr}</div>
+        <span class="event-tag tag-${e.tag}">${e.tagLabel}</span>
+        <div class="event-title">${e.title}</div>
+        <div class="event-body">${e.body}</div>
+        ${e.poem ? `
+        <div class="poem-block">
+          <div class="poem-lines">${e.poem.lines.join('<br>')}</div>
+          <div class="poem-note">${e.poem.note}</div>
+        </div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+renderPhaseNav();
+renderTimeline();
+</script>
+</body>
+</html>
